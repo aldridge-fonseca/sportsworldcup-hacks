@@ -38,6 +38,13 @@ def local_qdrant_path() -> Path:
     return configured if configured.is_absolute() else (HERE.parent / configured).resolve()
 
 
+def _dotenv_value(value: str) -> str:
+    value = value.strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+        return value[1:-1]
+    return value
+
+
 def load_dotenv_defaults() -> None:
     """Fill os.environ from .env for any unset keys (no dependency)."""
     env_path = HERE.parent / ".env"
@@ -48,7 +55,7 @@ def load_dotenv_defaults() -> None:
         if not line or line.startswith("#") or "=" not in line:
             continue
         k, _, v = line.partition("=")
-        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+        os.environ.setdefault(k.strip(), _dotenv_value(v))
 
 
 def point_id_for(player_id: str) -> str:
