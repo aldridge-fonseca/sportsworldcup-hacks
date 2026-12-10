@@ -94,7 +94,7 @@ backend/    FastAPI application, committee engine, providers, vector-store adapt
 data/       player datasets, ingestion, validation, and data-build scripts
 deploy/     container entrypoint and deployment guide
 docs/       hackathon submission archive and safety evaluation
-e2e/        browser/API end-to-end scripts and captured screenshots
+e2e/        browser/API end-to-end scripts
 fixtures/   prerecorded replay streams and validators
 frontend/   React/Vite/Tailwind single-page application
 scripts/    operational evaluation scripts
