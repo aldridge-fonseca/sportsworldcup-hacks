@@ -9,7 +9,7 @@
  * Every step is resilient by construction:
  *   - `waitFor` always carries a `timeout` and the director ADVANCES ANYWAY
  *     when it expires — the show can never stall.
- *   - `skipUnless` steps (e.g. the Enkrypt ⚠️ catch, the whole scout act)
+ *   - `skipUnless` steps (e.g. the guardrail ⚠️ catch, the whole scout act)
  *     simply vanish from the runtime if their moment never materialises.
  *   - `action`s are DOM-level (querySelector + click) and no-op safely when a
  *     target is missing; long-running actions honour `ctx.cancelled` so a real
@@ -49,7 +49,7 @@ export interface DemoStep {
   id: string
   /** typewriter caption shown in the bottom letterbox bar */
   narration: string
-  /** substrings of `narration` painted gold (sponsor names are always gold) */
+  /** substrings of `narration` painted gold */
   keywords: string[]
   /** poll this first — if it never passes, skip the step entirely */
   skipUnless?: { check: () => boolean; timeout: number }
@@ -127,7 +127,7 @@ export const DEMO_SCRIPT: DemoStep[] = [
   },
   {
     id: 'debate',
-    narration: 'Now they ARGUE. Five personas — one LYZR multi-agent orchestration.',
+    narration: 'Now they ARGUE. Five personas — one multi-agent orchestration.',
     keywords: ['ARGUE'],
     waitFor: () => phaseLabelVisible('Contested spots') || debateCardPresent(),
     timeout: 30000,
@@ -135,7 +135,7 @@ export const DEMO_SCRIPT: DemoStep[] = [
   },
   {
     id: 'guardrail',
-    narration: "A scout stretched a stat — ENKRYPT stamped it BLOCKED, on screen, live.",
+    narration: "A scout stretched a stat — guardrails stamped it BLOCKED, on screen, live.",
     keywords: ['BLOCKED', 'live'],
     // only tell this beat if a rejected-citation marker actually materialised
     skipUnless: { check: () => amberBadge() !== null, timeout: 6000 },
@@ -160,7 +160,7 @@ export const DEMO_SCRIPT: DemoStep[] = [
   },
   {
     id: 'replacement',
-    narration: 'QDRANT similarity serves the replacement in milliseconds.',
+    narration: 'Vector similarity serves the replacement in milliseconds.',
     keywords: ['milliseconds'],
     action: () => ruleOutButton()?.click(),
     waitFor: lateCallUpVisible,
@@ -169,7 +169,7 @@ export const DEMO_SCRIPT: DemoStep[] = [
   },
   {
     id: 'judges',
-    narration: 'Every LYZR run, QDRANT query, ENKRYPT verdict — on the record.',
+    narration: 'Every model run, vector query, guardrail verdict — on the record.',
     keywords: ['on the record'],
     action: () => judgesToggleButton()?.click(),
     waitFor: judgesPanelOpen,
@@ -183,7 +183,7 @@ export const DEMO_SCRIPT: DemoStep[] = [
   {
     id: 'scout-ask',
     narration:
-      'Ask for any player in plain English — LYZR parses it, QDRANT finds it, every claim verified.',
+      'Ask for any player in plain English — the agent parses it, vector search finds it, every claim verified.',
     keywords: ['plain English', 'verified'],
     // health probe already resolved (fired at 'opening') — dead backend = silent skip
     skipUnless: { check: backendUp, timeout: 2000 },
@@ -194,7 +194,7 @@ export const DEMO_SCRIPT: DemoStep[] = [
   },
   {
     id: 'scout-reveal',
-    narration: 'Style-matched by QDRANT. Screened by ENKRYPT. Receipts on every number.',
+    narration: 'Style-matched by vector search. Screened by guardrails. Receipts on every number.',
     keywords: ['Receipts'],
     // needs a submitted brief — if the ask beat never landed, vanish fast
     skipUnless: { check: () => backendUp() && scoutQuerySubmitted(), timeout: 2500 },
@@ -219,8 +219,8 @@ export interface CaptionSegment {
   gold: boolean
 }
 
-/** sponsor names glow gold in EVERY caption, no per-step opt-in needed */
-const ALWAYS_GOLD = ['LYZR', 'QDRANT', 'ENKRYPT AI', 'ENKRYPT']
+/** No implicit vendor highlighting; each step chooses its own emphasis. */
+const ALWAYS_GOLD: string[] = []
 
 /** Split a narration line into plain / gold segments by keyword occurrence. */
 export function segmentNarration(narration: string, keywords: string[]): CaptionSegment[] {

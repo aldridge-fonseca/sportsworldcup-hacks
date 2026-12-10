@@ -74,7 +74,7 @@ export const ROSTER_CSS = `
 .d26-spotlight { animation: d26-spot 1.7s ease-in-out infinite; }
 `
 
-export const SPONSOR_CSS = `
+export const PROVIDER_CSS = `
 @keyframes d26-flash {
   0%   { transform: scale(1.22); text-shadow: 0 0 16px currentColor; }
   100% { transform: scale(1);    text-shadow: 0 0 0 transparent; }

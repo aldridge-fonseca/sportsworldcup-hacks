@@ -7,12 +7,12 @@
  *
  *   · letterboxed vignette bars sliding in top + bottom
  *   · typewriter narration in the display font with gold keyword highlights
- *     (sponsor names LYZR / QDRANT / ENKRYPT glow gold in every caption)
+ *     (keywords chosen by each beat glow gold in every caption)
  *   · a progress constellation (one dot per script step)
  *   · soft camera-pan feel (scroll easing driven by the script's actions)
  *   · ACT II: the scout beat — a brief typed live, character by character
  *     (health-gated: silently skipped when the backend is down)
- *   · technology-lockup finale card — LYZR · QDRANT · ENKRYPT AI
+ *   · system-lockup finale card — AI committee · vector search · guardrails
  *
  * Resilience contract: every waitFor advances on timeout; ESC or ✕ exits
  * cleanly (closing any modal/drawer the show opened and wiping a half-typed
@@ -127,9 +127,9 @@ function FinaleCard() {
     <div className="pointer-events-none fixed inset-0 z-[64] flex items-center justify-center p-6">
       <div className="d26-finale w-full max-w-xl border-2 border-gold bg-pitch-950/90 px-8 py-9 text-center shadow-glow-gold backdrop-blur-md">
         <div className="border border-gold/30 px-6 py-7">
-          <div className="kicker text-[10px] text-ink-muted">The 26 · powered by</div>
+          <div className="kicker text-[10px] text-ink-muted">The 26 · system stack</div>
           <div className="d26-lockup-sheen display-title mt-3 text-2xl leading-tight md:text-4xl">
-            LYZR · QDRANT · ENKRYPT AI
+            AI COMMITTEE · VECTOR SEARCH · GUARDRAILS
           </div>
           <div className="gold-rule mx-auto mt-5 w-2/3" />
           <p className="mt-5 font-heading text-[13px] uppercase tracking-broad text-ink/90">

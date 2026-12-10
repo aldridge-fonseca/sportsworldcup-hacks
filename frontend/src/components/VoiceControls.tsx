@@ -1,7 +1,7 @@
 /**
  * VoiceControls — fixed bottom-left war-room dock (committee routes only).
  *
- * "🔊 VOICE THE DEBATE" gold pill arms the Deepgram Aura-2 pipeline: every new
+ * "🔊 VOICE THE DEBATE" gold pill arms the Committee voice-2 pipeline: every new
  * argument / dissent / ruling card is spoken in its persona's voice (see
  * src/lib/voice.ts). Skip and mute buttons manage the sequential queue.
  * Hides gracefully when /api/voice/health reports Deepgram is unconfigured.
@@ -72,7 +72,7 @@ export default function VoiceControls() {
           type="button"
           onClick={() => voice.toggle()}
           aria-pressed={snap.enabled}
-          title={snap.enabled ? 'Silence the committee' : 'Hear the committee argue (Deepgram Aura-2)'}
+          title={snap.enabled ? 'Silence the committee' : 'Hear the committee argue'}
           className={[
             'kicker flex items-center gap-2 rounded-full border px-3.5 py-2 text-[10px] transition-all duration-200 active:scale-[0.97]',
             snap.enabled
@@ -83,7 +83,7 @@ export default function VoiceControls() {
           Voice the debate
         </button>
 
-        <div className="flex items-center -space-x-1" aria-label="Five Deepgram Aura committee voices">
+        <div className="flex items-center -space-x-1" aria-label="Five committee voices">
           {AURA_VOICES.map(({ id, voice: voiceName }) => {
             const meta = agentMeta(id)
             return (
@@ -148,7 +148,7 @@ export default function VoiceControls() {
         )}
       </div>
       <p className="mt-1 pl-3 font-mono text-[8px] uppercase tracking-widest text-ink-muted/70">
-        Deepgram Aura
+        Committee voice
       </p>
     </div>
   )

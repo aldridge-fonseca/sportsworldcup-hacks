@@ -251,14 +251,14 @@ STATS_BEFORE: dict = {}
 
 
 def t_stats_before():
-    STATS_BEFORE.update(get_json("/api/sponsors/stats"))
+    STATS_BEFORE.update(get_json("/api/providers/stats"))
     for k in ("lyzr", "qdrant", "enkrypt"):
         assert k in STATS_BEFORE, f"missing {k} in stats"
     return json.dumps(STATS_BEFORE)
 
 
 def t_stats_after():
-    after = get_json("/api/sponsors/stats")
+    after = get_json("/api/providers/stats")
     b, a = STATS_BEFORE, after
     assert a["lyzr"]["calls"] > b["lyzr"]["calls"], f"lyzr.calls did not increase: {b['lyzr']} -> {a['lyzr']}"
     assert a["qdrant"]["searches"] > b["qdrant"]["searches"], f"qdrant.searches did not increase: {b['qdrant']} -> {a['qdrant']}"
@@ -276,7 +276,7 @@ def main() -> int:
     check("GET /api/health", t_health)
     check("GET /api/nations", t_nations)
     check("GET /api/players (USA+England)", t_players)
-    check("GET /api/sponsors/stats (baseline)", t_stats_before)
+    check("GET /api/providers/stats (baseline)", t_stats_before)
     check("SSE /api/committee/select/stream?nation=USA (full run, ~2min)", t_committee_select)
     check("SSE /api/committee/whatif/stream (USA)", t_whatif)
     check("SSE /api/replay/select?nation=usa", t_replay_usa)
@@ -288,7 +288,7 @@ def main() -> int:
     check("GET /api/explorer/player/{id} (+404)", t_explorer_player)
     check("GET /api/explorer/similar/{id}", t_explorer_similar)
     check("GET /api/explorer/facets", t_explorer_facets)
-    check("GET /api/sponsors/stats (counters incremented)", t_stats_after)
+    check("GET /api/providers/stats (counters incremented)", t_stats_after)
 
     print("\n===================== PASS/FAIL TABLE =====================")
     width = max(len(n) for n, _, _ in RESULTS) + 2

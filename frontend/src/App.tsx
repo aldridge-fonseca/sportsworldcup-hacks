@@ -15,7 +15,7 @@ import ExplorerScreen from './components/ExplorerScreen'
 import ModeNav, { type Mode } from './components/ModeNav'
 import Landing from './components/landing/Landing'
 import ScoutScreen from './components/ScoutScreen'
-import SponsorPulse from './components/SponsorPulse'
+import ProviderPulse from './components/ProviderPulse'
 
 interface Route {
   screen: 'picker' | 'committee' | 'scout' | 'explorer'
@@ -63,10 +63,10 @@ export default function App() {
     <div className={isLanding ? 'flex min-h-screen flex-col' : 'pitch-bg flex min-h-screen flex-col'}>
       {/* landing brings its own nav + inline videos; war-room chrome elsewhere */}
       {!isLanding && <BackgroundVideo variant="ambient" />}
-      {/* SHOWTIME layer (demo-director agent) — portal into #demo-slot / #sponsor-slot */}
+      {/* SHOWTIME layer (demo-director agent) — portal into #demo-slot / #provider-slot */}
       <DemoDirector />
       <AgentRoster />
-      <SponsorPulse />
+      <ProviderPulse />
 
       {!isLanding && <ModeNav active={MODE_FOR_SCREEN[route.screen]} />}
 
@@ -82,8 +82,8 @@ export default function App() {
       {route.screen === 'scout' && <ScoutScreen />}
       {route.screen === 'explorer' && <ExplorerScreen />}
 
-      {/* mount point for the SponsorPulse agent — do not remove */}
-      <div id="sponsor-slot" />
+      {/* mount point for the ProviderPulse agent — do not remove */}
+      <div id="provider-slot" />
     </div>
   )
 }

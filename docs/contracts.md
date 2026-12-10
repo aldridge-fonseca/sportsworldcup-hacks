@@ -82,8 +82,8 @@ Primary endpoints:
 - `GET /api/explorer/player/{player_id}`
 - `GET /api/explorer/similar/{player_id}`
 - `GET /api/explorer/facets`
-- `GET /api/sponsors/stats`
-- `POST /api/sponsors/claims`
+- `GET /api/providers/stats`
+- `POST /api/providers/claims`
 - `GET /api/replay/select?nation=...`
 
 All committee and scout streams use SSE. Explorer and metadata endpoints return JSON.

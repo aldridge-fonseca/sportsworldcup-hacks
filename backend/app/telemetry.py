@@ -1,6 +1,6 @@
-"""Sponsor telemetry — simple module-level counters (BACKEND agent).
+"""Provider telemetry — simple module-level counters (BACKEND agent).
 
-Tracks how hard each sponsor integration is working so the frontend / judges
+Tracks how hard each external provider integration is working so the frontend / judges
 panel can show live proof of Lyzr + Qdrant + Enkrypt usage:
 
     {"lyzr":    {"calls": 0, "last_ms": 0},

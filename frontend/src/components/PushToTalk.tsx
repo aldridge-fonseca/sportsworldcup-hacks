@@ -211,7 +211,7 @@ export default function PushToTalk() {
         onPointerLeave={() => recording && stopRecording()}
         onPointerCancel={stopRecording}
         onContextMenu={(e) => e.preventDefault()}
-        title="Hold to speak — Deepgram Nova-3 transcribes you live"
+        title="Hold to speak — speech transcription runs live"
         className={[
           'kicker flex select-none items-center gap-2 rounded-full border px-4 py-2.5 text-[10px] shadow-card backdrop-blur-md transition-all duration-200 active:scale-[0.97]',
           recording
@@ -231,7 +231,7 @@ export default function PushToTalk() {
       </button>
 
       <p className="font-mono text-[8px] uppercase tracking-widest text-ink-muted/60">
-        hold to talk · Deepgram Nova-3
+        hold to talk · speech-to-text
       </p>
     </div>
   )

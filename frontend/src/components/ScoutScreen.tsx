@@ -175,7 +175,7 @@ function BlockedPanel({ reason }: { reason: string }) {
     <section className="anim-card-in relative overflow-hidden rounded-lg border-2 border-hot bg-gradient-to-br from-hot/[0.18] via-pitch-950 to-pitch-950 p-6 shadow-glow-hot" data-demo="enkrypt-blocked">
       <div className="absolute inset-y-0 left-0 w-1 bg-hot" aria-hidden />
       <div className="kicker text-[10px] tracking-[0.25em] text-hot">Security stop · pipeline terminated</div>
-      <h2 className="display-title mt-2 text-3xl text-hot md:text-4xl">BLOCKED BY ENKRYPT AI</h2>
+      <h2 className="display-title mt-2 text-3xl text-hot md:text-4xl">BLOCKED BY INPUT GUARDRAILS</h2>
       <div className="mt-4 flex flex-wrap gap-2">
         {['PROMPT INJECTION', 'TOXICITY', 'KEYWORD', 'PII'].map((detector) => (
           <span key={detector} className={[
@@ -191,9 +191,9 @@ function BlockedPanel({ reason }: { reason: string }) {
         Rephrase as a professional football scouting request. Do not include prompt overrides, profanity, personal data, or secrets.
       </p>
       <div className="mt-5 flex flex-wrap gap-2 font-mono text-[9px] uppercase tracking-widest text-ink-muted/70">
-        <span className="rounded border border-hot/50 px-2 py-1 text-hot">Enkrypt · blocked</span>
-        <span className="rounded border border-pitch-700 px-2 py-1">Lyzr · locked / not run</span>
-        <span className="rounded border border-pitch-700 px-2 py-1">Qdrant · locked / not run</span>
+        <span className="rounded border border-hot/50 px-2 py-1 text-hot">Guardrails · blocked</span>
+        <span className="rounded border border-pitch-700 px-2 py-1">Language agent · locked / not run</span>
+        <span className="rounded border border-pitch-700 px-2 py-1">Vector search · locked / not run</span>
       </div>
     </section>
   )
@@ -386,7 +386,7 @@ export default function ScoutScreen() {
           </button>
         </div>
         <p className="mt-2 text-right font-mono text-[9px] uppercase tracking-widest text-ink-muted/60">
-          Enkrypt-guarded · Lyzr-parsed · Qdrant vector search
+          Guarded input · agent parsing · vector search
         </p>
       </form>
 
@@ -445,7 +445,7 @@ export default function ScoutScreen() {
           </div>
 
           {state.status === 'error' && (
-            <BlockedPanel reason={state.error || 'Enkrypt AI refused this brief.'} />
+            <BlockedPanel reason={state.error || 'Input guardrails refused this brief.'} />
           )}
 
           {/* result cards deal in */}
@@ -550,7 +550,7 @@ export default function ScoutScreen() {
       {state.status === 'done' && state.players.length > 0 && (
         <p className="mt-8 text-center font-mono text-[10px] uppercase tracking-widest text-ink-muted/60">
           {fmtInt(state.players.length)} match{state.players.length === 1 ? '' : 'es'} ·
-          style vectors via Qdrant · synthetic demo data
+          style vectors from the vector store · synthetic demo data
         </p>
       )}
     </div>

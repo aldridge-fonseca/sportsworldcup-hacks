@@ -1,27 +1,27 @@
 /**
- * SponsorPulse — bottom-right collapsible glass widget showing live provider
- * telemetry. Polls `/api/sponsors/stats` every 3s and shows
+ * ProviderPulse — bottom-right collapsible glass widget showing live provider
+ * telemetry. Polls `/api/providers/stats` every 3s and shows
  * three brand rows with mono counters that flash on increment:
  *
- *   LYZR       agent calls
- *   QDRANT     searches + recommends
- *   ENKRYPT    checks (+ flagged)
+ *   MODEL       agent calls
+ *   VECTOR      searches + recommends
+ *   GUARDRAILS  checks (+ flagged)
  *
- * Portals into `#sponsor-slot` (App root) when the integrator lands it, with a
+ * Portals into `#provider-slot` (App root) when the integrator lands it, with a
  * self-created fallback host otherwise. Hides gracefully (renders nothing, and
  * backs polling off to 15s) when the endpoint 404s or the backend is offline.
  */
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { usePortalTarget, type FallbackSpec } from '../demo/usePortalTarget'
-import { SPONSOR_CSS } from '../demo/styles'
+import { PROVIDER_CSS } from '../demo/styles'
 
 const POLL_MS = 3000
 const BACKOFF_MS = 15000
 
-const SPONSOR_SLOT_FALLBACK: FallbackSpec = { id: 'sponsor-slot-fallback' }
+const PROVIDER_SLOT_FALLBACK: FallbackSpec = { id: 'provider-slot-fallback' }
 
-interface SponsorStats {
+interface ProviderStats {
   lyzrCalls: number
   qdrantSearches: number
   qdrantRecommends: number
@@ -50,7 +50,7 @@ function firstNum(obj: unknown, paths: string[]): number {
 }
 
 /** Accepts nested ({lyzr:{agent_calls}}) or flat (lyzr_agent_calls) shapes. */
-function parseStats(body: unknown): SponsorStats {
+function parseStats(body: unknown): ProviderStats {
   return {
     lyzrCalls: firstNum(body, ['lyzr.agent_calls', 'lyzr.calls', 'lyzr_agent_calls', 'lyzr_calls', 'agent_calls']),
     qdrantSearches: firstNum(body, ['qdrant.searches', 'qdrant.search', 'qdrant_searches', 'searches']),
@@ -89,9 +89,9 @@ const BRAND = {
   enkrypt: '#D2A8FF', // violet — guardrails
 }
 
-export default function SponsorPulse() {
-  const target = usePortalTarget('sponsor-slot', SPONSOR_SLOT_FALLBACK)
-  const [stats, setStats] = useState<SponsorStats | null>(null)
+export default function ProviderPulse() {
+  const target = usePortalTarget('provider-slot', PROVIDER_SLOT_FALLBACK)
+  const [stats, setStats] = useState<ProviderStats | null>(null)
   const [available, setAvailable] = useState(false)
   const [collapsed, setCollapsed] = useState(false)
 
@@ -102,7 +102,7 @@ export default function SponsorPulse() {
     const tick = async () => {
       let delay = POLL_MS
       try {
-        const res = await fetch('/api/sponsors/stats', { headers: { Accept: 'application/json' } })
+        const res = await fetch('/api/providers/stats', { headers: { Accept: 'application/json' } })
         if (res.ok) {
           const body: unknown = await res.json()
           if (!disposed) {
@@ -137,15 +137,15 @@ export default function SponsorPulse() {
     value: number
     extra?: Array<{ text: string; hot?: boolean }>
   }> = [
-    { brand: 'LYZR', sub: 'agent calls', color: BRAND.lyzr, value: stats.lyzrCalls },
+    { brand: 'MODEL', sub: 'agent calls', color: BRAND.lyzr, value: stats.lyzrCalls },
     {
-      brand: 'QDRANT',
+      brand: 'VECTOR',
       sub: 'searches + recommends',
       color: BRAND.qdrant,
       value: stats.qdrantSearches + stats.qdrantRecommends,
     },
     {
-      brand: 'ENKRYPT',
+      brand: 'GUARDRAILS',
       sub: 'input checks',
       color: BRAND.enkrypt,
       value: stats.enkryptChecks,
@@ -158,7 +158,7 @@ export default function SponsorPulse() {
 
   return createPortal(
     <div className="no-print fixed bottom-4 right-4 z-[36]">
-      <style>{SPONSOR_CSS}</style>
+      <style>{PROVIDER_CSS}</style>
       {collapsed ? (
         <button
           type="button"

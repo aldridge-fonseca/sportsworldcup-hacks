@@ -2,7 +2,7 @@
  * usePortalTarget — resolve a portal host by element id, resiliently.
  *
  * The integrator (parallel FRONTEND agent) is adding `<div id="demo-slot" />`
- * (TopBar) and `<div id="sponsor-slot" />` (App root). Those may not exist yet
+ * (TopBar) and `<div id="provider-slot" />` (App root). Those may not exist yet
  * — or may unmount on route changes (TopBar only renders in the Committee
  * Room). This hook:
  *

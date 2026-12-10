@@ -1,5 +1,5 @@
 /**
- * voice — the committee becomes AUDIBLE (VOICE agent, Deepgram Aura-2).
+ * voice — the committee becomes audible when a speech provider is configured.
  *
  * A tiny singleton playback engine + external store:
  *   - speakAndWait(persona, text): fetch, play, and resolve when speech finishes

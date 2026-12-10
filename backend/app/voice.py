@@ -1,6 +1,6 @@
 """Voice endpoints (VOICE agent) — Deepgram Aura-2 TTS + Nova-3 STT.
 
-The committee becomes AUDIBLE (4th sponsor tech). All routes under /api/voice:
+The committee becomes audible when voice credentials are configured. All routes under /api/voice:
 
     GET  /api/voice/health              → config status + persona→voice map (always 200)
     GET  /api/voice/tts?text=&persona=  → audio/mpeg stream (Aura-2), 503 without key

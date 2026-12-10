@@ -122,7 +122,7 @@ export function judgesPanelOpen(): boolean {
   return false
 }
 
-/** A rejected-citation marker (Enkrypt catch) somewhere in the feed — the
+/** A rejected-citation marker (guardrail catch) somewhere in the feed — the
  * always-visible "✕ BLOCKED" line under the claim, else any legacy amber chip. */
 export function amberBadge(): HTMLElement | null {
   return (
@@ -275,7 +275,7 @@ export function clearScoutTypingTrace(): void {
 export function scoutQuerySubmitted(): boolean {
   return (
     document.querySelector('[data-demo="scout-pipeline"]') !== null ||
-    phaseLabelVisible('Lyzr parse') ||
+    phaseLabelVisible('Agent parse') ||
     phaseLabelVisible('Scouting…')
   )
 }

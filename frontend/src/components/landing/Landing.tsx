@@ -1,7 +1,7 @@
 /**
  * Landing — monochrome "Mindloop-style" marketing page shell for `#/`.
  * Pure black + white, Inter body, Instrument Serif accents. Composes the
- * nav/hero/CTA/footer with the section components (sponsors, mission,
+ * nav/hero/CTA/footer with the section components (stack, mission,
  * solution, nations) built alongside.
  */
 import '@fontsource/inter/400.css'
@@ -16,7 +16,7 @@ import LandingHero from './LandingHero'
 import LandingNav from './LandingNav'
 import MissionSection from './MissionSection'
 import NationsSection from './NationsSection'
-import SponsorsSection from './SponsorsSection'
+import StackSection from './StackSection'
 
 export default function Landing() {
   return (
@@ -25,7 +25,7 @@ export default function Landing() {
       <LandingHero />
       <MissionSection />
       <NationsSection />
-      <SponsorsSection />
+      <StackSection />
       <LandingFooter />
     </div>
   )

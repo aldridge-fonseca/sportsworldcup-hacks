@@ -66,7 +66,7 @@ function CiteBadge({
         className="cite-tooltip rounded border border-pitch-700 bg-pitch-950 px-2.5 py-1.5 font-mono text-[10px] text-ink shadow-card"
       >
         <span className={ok ? 'text-gold' : 'text-hot'}>
-          {ok ? 'VERIFIED · ' : 'REJECTED · Enkrypt + source-row verification rejected this claim · '}
+          {ok ? 'VERIFIED · ' : 'REJECTED · Guardrail + source-row verification rejected this claim · '}
         </span>
         {cite.playerId}.{cite.path} = {cite.value}
         {!ok && actual !== undefined && (
@@ -100,7 +100,7 @@ export default function CiteText({
   const rejected = cites.filter((c) => !c.ok)
 
   // cites without a server verdict were verified locally — count them in the
-  // sponsor telemetry so Sponsor Pulse reflects every cite on screen
+  // provider telemetry so Provider Pulse reflects every cite on screen
   useEffect(() => {
     for (const { seg, ok } of cites) {
       const fromServer = claims?.some((c) => c.cite === seg.cite.raw)
@@ -127,7 +127,7 @@ export default function CiteText({
             data-demo="cite-blocked"
             className="mt-1.5 block border-l-2 border-hot/60 pl-2 font-mono text-[10px] leading-4 text-hot"
           >
-            ✕ BLOCKED · {citeLabel(seg.cite)} {seg.cite.value} — Enkrypt + source-row
+            ✕ BLOCKED · {citeLabel(seg.cite)} {seg.cite.value} — Guardrail + source-row
             verification rejected this claim
             {actual !== undefined && <> · source row: {String(actual)}</>}
           </span>

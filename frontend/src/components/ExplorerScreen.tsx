@@ -281,7 +281,7 @@ export default function ExplorerScreen() {
                   The <span className="gold-foil">pool explorer</span> needs the live backend
                 </h1>
                 <p className="max-w-md font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-                  Federation pools stream from Qdrant via FastAPI on :8080. The committee room runs
+                  Federation pools stream from the vector store via FastAPI on :8080. The committee room runs
                   anywhere — even fully offline.
                 </p>
               </div>

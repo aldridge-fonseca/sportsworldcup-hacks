@@ -14,8 +14,8 @@ const TICKER_ITEMS = [
   'Form analyst tracking 4,812 match events',
   'Dissent recorded',
   'Every claim cited',
-  'Qdrant memory warm',
-  'Enkrypt shield active',
+  'Vector memory warm',
+  'Guardrails active',
   'Five agents · one squad · 26 names',
   'Committee convenes on your call',
 ]
@@ -166,7 +166,7 @@ export default function NationPicker({ onSelect }: { onSelect: (code: string) =>
           )}
         </div>
         <p className="mt-8 text-center font-mono text-[11px] uppercase tracking-widest text-ink-muted/60">
-          Synthetic demo data · Lyzr committee · Qdrant memory · Enkrypt guardrails
+          Synthetic demo data · AI committee · vector memory · input guardrails
         </p>
       </div>
     </div>

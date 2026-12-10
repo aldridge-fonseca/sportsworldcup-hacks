@@ -1,6 +1,6 @@
 /**
  * demoBus — tiny typed pub/sub shared by the SHOWTIME layer
- * (DemoDirector / AgentRoster / SponsorPulse) and, optionally, the app itself.
+ * (DemoDirector / AgentRoster / ProviderPulse) and, optionally, the app itself.
  *
  * The singleton is parked on `window` so HMR module duplication (or a second
  * bundle) still shares one bus. Zero dependencies, never throws.

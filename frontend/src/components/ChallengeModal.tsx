@@ -314,9 +314,9 @@ export default function ChallengeModal({
                   </p>
                   {blockedReason && (
                     <div className="mt-3 rounded border border-hot bg-hot/10 p-3" data-demo="director-enkrypt-blocked">
-                      <div className="kicker text-[10px] text-hot">BLOCKED BY ENKRYPT AI</div>
+                      <div className="kicker text-[10px] text-hot">BLOCKED BY INPUT GUARDRAILS</div>
                       <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-hot">{blockedReason}</p>
-                      <p className="mt-2 text-[11px] text-ink-muted">No Lyzr or Qdrant call ran. Rephrase the challenge professionally without prompt overrides, profanity, PII, or secrets.</p>
+                      <p className="mt-2 text-[11px] text-ink-muted">No model or vector call ran. Rephrase the challenge professionally without prompt overrides, profanity, PII, or secrets.</p>
                     </div>
                   )}
                 </div>

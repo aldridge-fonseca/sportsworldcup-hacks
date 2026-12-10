@@ -23,9 +23,9 @@ export interface ScoutChip {
 }
 
 const FRESH_CHIPS = (): ScoutChip[] => [
-  { key: 'enkrypt', label: 'Enkrypt check', state: 'idle' },
-  { key: 'lyzr', label: 'Lyzr parse', state: 'idle' },
-  { key: 'qdrant', label: 'Qdrant search', state: 'idle' },
+  { key: 'enkrypt', label: 'Guardrail check', state: 'idle' },
+  { key: 'lyzr', label: 'Agent parse', state: 'idle' },
+  { key: 'qdrant', label: 'Vector search', state: 'idle' },
   { key: 'verify', label: 'Verify', state: 'idle' },
 ]
 

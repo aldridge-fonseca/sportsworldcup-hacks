@@ -1,5 +1,5 @@
 /**
- * SponsorsSection — the featured stack (Lyzr, Qdrant, Enkrypt AI) as the
+ * StackSection — the featured stack (Lyzr, Qdrant, Enkrypt AI) as the
  * brain / memory / shield of the committee. Monochrome, centered, staggered.
  */
 import { motion } from 'framer-motion'
@@ -8,26 +8,26 @@ import { fadeUp } from './motion'
 const STACK = [
   {
     img: '/landing/icon-lyzr.png',
-    name: 'Lyzr — The Brain',
+    name: 'Lyzr',
     desc: 'Multi-agent orchestration. Five scouts with five agendas, arguing in structured rounds.',
   },
   {
     img: '/landing/icon-qdrant.png',
-    name: 'Qdrant — The Memory',
+    name: 'Qdrant',
     desc: 'Vector search over match events and scouting reports. Every claim pulls its receipts.',
   },
   {
     img: '/landing/icon-enkrypt.png',
-    name: 'Enkrypt AI — The Shield',
+    name: 'Enkrypt AI',
     desc: 'Guardrails on every verdict. Injected nonsense gets caught before it reaches the sheet.',
   },
 ]
 
-export default function SponsorsSection() {
+export default function StackSection() {
   return (
     <section id="stack" className="border-t border-pitch-700/70 bg-pitch-900 px-6 py-16 text-center md:py-20">
       <motion.p {...fadeUp(0)} className="text-xs uppercase tracking-[3px] text-gold">
-        POWERED BY
+        TECHNOLOGY STACK
       </motion.p>
       <div className="mx-auto mt-9 grid max-w-4xl gap-8 sm:grid-cols-3">
         {STACK.map((s, i) => (

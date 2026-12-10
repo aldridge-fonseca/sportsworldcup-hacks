@@ -89,7 +89,7 @@ export default function TopBar({
             data-demo="judges-toggle"
             onClick={onToggleJudges}
             aria-pressed={judgesOpen}
-            title="Raw tool trace — every Qdrant, Lyzr and Enkrypt call"
+            title="Raw tool trace — every model, vector and guardrail call"
             className={[
               'kicker rounded border px-2.5 py-1.5 text-[10px] transition-all duration-200 active:scale-[0.97]',
               judgesOpen

@@ -239,7 +239,7 @@ export default function WhatIfModal({
 
           <div className="mt-4 flex items-center justify-between gap-4 border-t border-pitch-700 pt-4">
             <p className="max-w-[15rem] font-mono text-[9.5px] uppercase leading-relaxed tracking-wider text-ink-muted">
-              Ruling him out reconvenes the committee — Qdrant Recommend surfaces the closest style
+              Ruling him out reconvenes the committee — the recommendation index surfaces the closest style
               matches for a re-vote.
             </p>
             <button

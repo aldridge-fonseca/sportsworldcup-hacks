@@ -2,7 +2,7 @@
  * ShareCard — "DOWNLOAD SQUAD GRAPHIC". Renders the announced squad onto an
  * offscreen 1080x1350 canvas (poster ratio 4:5) in the Federation War Room
  * theme — masthead, vertical pitch with the starting XI (photos with a gold
- * ring, initials fallback), bench 15, sponsor credit line — then triggers a
+ * ring, initials fallback), bench 15, credit line — then triggers a
  * PNG download. Fully client-side and defensive: any photo that fails to
  * load (offline / CORS) falls back to a themed initials disc.
  */
@@ -254,7 +254,7 @@ async function renderShareCard(
   ctx.fillRect(140, H - 64, W - 280, 1.5)
   ctx.fillStyle = MUTED
   ctx.font = '19px "JetBrains Mono", monospace'
-  ctx.fillText('Selected by THE 26 — Lyzr · Qdrant · Enkrypt AI · Deepgram', W / 2, H - 30)
+  ctx.fillText('Selected by THE 26', W / 2, H - 30)
 
   return new Promise((resolve) => canvas.toBlob((b) => resolve(b), 'image/png'))
 }

@@ -338,20 +338,20 @@ async def explorer_facets():
 
 
 # ---------------------------------------------------------------------------
-# Sponsor telemetry
+# Provider telemetry
 # ---------------------------------------------------------------------------
 
-@app.get("/api/sponsors/stats")
-async def sponsors_stats() -> dict:
-    """Live sponsor-usage counters (Lyzr calls, Qdrant searches/recommends,
+@app.get("/api/providers/stats")
+async def provider_stats() -> dict:
+    """Live provider-usage counters (Lyzr calls, Qdrant searches/recommends,
     Enkrypt input checks + citation verdicts)."""
     return telemetry.snapshot()
 
 
-@app.post("/api/sponsors/claims")
-async def sponsors_claims(report: dict) -> dict:
+@app.post("/api/providers/claims")
+async def provider_claims(report: dict) -> dict:
     """Frontend-verified citation verdicts (replay mode / client cross-checks
-    that never hit guardrails server-side) so Sponsor Pulse counts every cite.
+    that never hit guardrails server-side) so Provider Pulse counts every cite.
     Values are clamped — this is a telemetry hint, not a trusted input."""
     verified = max(0, min(int(report.get("verified", 0) or 0), 200))
     flagged = max(0, min(int(report.get("flagged", 0) or 0), 200))

@@ -1,6 +1,6 @@
 /**
- * Reports locally-verified cites to sponsor telemetry (POST /api/sponsors/claims)
- * so Sponsor Pulse counts every cite — including replay-mode events the backend
+ * Reports locally-verified cites to provider telemetry (POST /api/providers/claims)
+ * so Provider Pulse counts every cite — including replay-mode events the backend
  * never verified. Server-verified claims are NOT reported (already counted at
  * guardrails.verify_output). Deduped per cite string, batched, fire-and-forget.
  */
@@ -14,7 +14,7 @@ function flush() {
   const body = JSON.stringify({ verified: pendingVerified, flagged: pendingFlagged })
   pendingVerified = 0
   pendingFlagged = 0
-  void fetch('/api/sponsors/claims', {
+  void fetch('/api/providers/claims', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body,
