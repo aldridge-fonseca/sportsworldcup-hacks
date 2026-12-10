@@ -33,7 +33,12 @@ def _load_dotenv(path: Path) -> None:
 
 _load_dotenv(ROOT_DIR / ".env")
 
-QDRANT_LOCAL_PATH: Path = Path(
+def _root_relative_path(value: str) -> Path:
+    path = Path(value)
+    return path if path.is_absolute() else (ROOT_DIR / path).resolve()
+
+
+QDRANT_LOCAL_PATH: Path = _root_relative_path(
     os.getenv("QDRANT_LOCAL_PATH", str(BACKEND_DIR / "qdrant_local"))
 )
 RECORDINGS_DIR: Path = BACKEND_DIR / "recordings"

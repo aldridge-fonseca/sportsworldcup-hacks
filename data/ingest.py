@@ -27,9 +27,15 @@ from qdrant_client import QdrantClient, models
 from vectors import VECTOR_SIZES, build_all_vectors
 
 HERE = Path(__file__).resolve().parent            # data
-LOCAL_QDRANT_PATH = HERE.parent / "backend" / "qdrant_local"   # backend/qdrant_local
+DEFAULT_LOCAL_QDRANT_PATH = HERE.parent / "backend" / "qdrant_local"
 PLAYERS_JSON = HERE / "players.json"
 COLLECTION = "players"
+
+
+def local_qdrant_path() -> Path:
+    """Resolve QDRANT_LOCAL_PATH relative to the repository root, not the cwd."""
+    configured = Path(os.environ.get("QDRANT_LOCAL_PATH", str(DEFAULT_LOCAL_QDRANT_PATH)))
+    return configured if configured.is_absolute() else (HERE.parent / configured).resolve()
 
 
 def load_dotenv_defaults() -> None:
@@ -57,8 +63,9 @@ def make_client() -> QdrantClient:
         if not url:
             raise RuntimeError("QDRANT_MODE=cloud requires QDRANT_URL (and usually QDRANT_API_KEY).")
         return QdrantClient(url=url, api_key=os.environ.get("QDRANT_API_KEY"))
-    LOCAL_QDRANT_PATH.mkdir(parents=True, exist_ok=True)
-    return QdrantClient(path=str(LOCAL_QDRANT_PATH))
+    path = local_qdrant_path()
+    path.mkdir(parents=True, exist_ok=True)
+    return QdrantClient(path=str(path))
 
 
 def recreate_collection(client: QdrantClient) -> None:
@@ -110,7 +117,7 @@ def main() -> None:
             client.upsert(COLLECTION, points=points[i:i + 64], wait=True)
         count = client.count(COLLECTION, exact=True).count
         mode = os.environ.get("QDRANT_MODE", "local")
-        target = os.environ.get("QDRANT_URL", str(LOCAL_QDRANT_PATH))
+        target = os.environ.get("QDRANT_URL", str(local_qdrant_path()))
         print(f"Ingested {count} players into '{COLLECTION}' ({mode} mode -> {target})")
     finally:
         client.close()  # release the embedded-storage lock (important on Windows)
