@@ -19,7 +19,7 @@ from pathlib import Path
 
 from qdrant_client import QdrantClient, models
 
-from ingest import COLLECTION, LOCAL_QDRANT_PATH, point_id_for
+from ingest import COLLECTION, local_qdrant_path, point_id_for
 from vectors import VECTOR_SIZES, build_all_vectors
 
 HERE = Path(__file__).resolve().parent
@@ -56,7 +56,7 @@ def main() -> None:
     check(True, "vectors: correct dims, all values in [0,1]")
 
     # ---- 2. Qdrant count ---------------------------------------------------
-    client = QdrantClient(path=str(LOCAL_QDRANT_PATH))
+    client = QdrantClient(path=str(local_qdrant_path()))
     try:
         count = client.count(COLLECTION, exact=True).count
         print(f"Qdrant '{COLLECTION}': {count} points")
