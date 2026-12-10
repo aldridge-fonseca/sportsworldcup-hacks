@@ -48,7 +48,7 @@ def load_dotenv_defaults() -> None:
         if not line or line.startswith("#") or "=" not in line:
             continue
         k, _, v = line.partition("=")
-        os.environ.setdefault(k.strip(), v.strip())
+        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
 def point_id_for(player_id: str) -> str:
