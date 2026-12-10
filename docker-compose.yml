@@ -8,6 +8,8 @@
 # Drop a .env next to this file to flip on Lyzr / Enkrypt / Qdrant Cloud —
 # it is passed through to the backend only (never baked into images).
 # =============================================================================
+name: the26
+
 services:
   backend:
     build:
