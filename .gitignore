@@ -1,2 +1,41 @@
+# Environment files — never commit credentials
+.env
+.env.*
+!.env.example
 
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated runtime state
+backend/qdrant_local/
+backend/recordings/
+cite_check.log
 downloaded_files/
+data/downloaded_files/
+
+# Node / frontend builds
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Logs and OS/editor files
+logs/
+*.log
+.DS_Store
+.vscode/
+.idea/
+*.sw?
+
+# Generated E2E screenshots
+e2e/shots/
