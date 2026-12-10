@@ -23,7 +23,7 @@ export default function NationsSection() {
         <motion.button
           {...fadeUp(0.18)}
           type="button"
-          onClick={() => navigate('/committee/Argentina?guided=1')}
+          onClick={() => navigate('/committee/USA?guided=1')}
           className="group mt-10 w-full rounded-xl border border-gold/60 bg-gold/[0.07] px-6 py-5 text-left shadow-glow-gold transition hover:-translate-y-1 hover:bg-gold/[0.12]"
         >
           <span className="text-[10px] font-semibold uppercase tracking-[3px] text-gold">
@@ -46,7 +46,7 @@ export default function NationsSection() {
                 />
               ))
             : nations.map((nation, i) => {
-                const demoMatch = nation.code === 'Argentina' || nation.code === 'Spain'
+                const demoMatch = nation.code === 'USA' || nation.code === 'England' || nation.code === 'ENG'
                 return (
                 <motion.button
                   key={nation.code}

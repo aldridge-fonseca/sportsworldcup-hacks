@@ -4,9 +4,9 @@ import { navigate } from '../../App'
 const SESSION_KEY = 'the26-guided-demo-prompt-seen'
 
 export function runGuidedDemo() {
-  // Argentina vs Spain: opponent is picked automatically (BriefPanel reads
-  // guided=1 and preselects Spain) — the director drives everything else.
-  navigate('/committee/Argentina?guided=1')
+  // USA vs England: opponent is picked automatically (BriefPanel reads
+  // guided=1 and preselects England) — the director drives everything else.
+  navigate('/committee/USA?guided=1')
 }
 
 export default function GuidedDemoPrompt() {

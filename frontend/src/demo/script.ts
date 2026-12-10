@@ -67,8 +67,8 @@ export interface DemoStep {
   finale?: boolean
 }
 
-/** committee route used by the show — guided brief preselects Spain */
-const COMMITTEE_ROUTE = '/committee/Argentina?autopilot=1'
+/** committee route used by the show — guided brief preselects England */
+const COMMITTEE_ROUTE = '/committee/USA?autopilot=1'
 
 /** the scout brief, typed live, character by character */
 const SCOUT_QUERY = 'Find the next Kanté — a destroyer who wins everything'
@@ -115,8 +115,8 @@ export const DEMO_SCRIPT: DemoStep[] = [
   },
   {
     id: 'autopicks',
-    narration: "Spain's threat is locked into the brief. Messi leads the response.",
-    keywords: ["Spain's threat", 'Messi'],
+    narration: "England's threat is locked into the brief. Pulisic leads the response.",
+    keywords: ["England's threat", 'Pulisic'],
     action: () => {
       document.querySelector<HTMLButtonElement>('[data-demo="brief-convene"]')?.click()
       smoothScrollTo(filledSlotButtons()[0] ?? document.querySelector('main'))

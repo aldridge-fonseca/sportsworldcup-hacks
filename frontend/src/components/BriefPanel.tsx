@@ -74,7 +74,7 @@ function AxisChip({
 function guidedOpponent(): string | null {
   const hashQuery = window.location.hash.split('?')[1] ?? ''
   const params = new URLSearchParams(hashQuery)
-  return params.get('autopilot') === '1' || params.get('guided') === '1' ? 'Spain' : null
+  return params.get('autopilot') === '1' || params.get('guided') === '1' ? 'England' : null
 }
 
 export default function BriefPanel({

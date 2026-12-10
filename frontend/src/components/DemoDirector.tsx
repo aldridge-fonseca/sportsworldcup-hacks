@@ -297,7 +297,7 @@ export default function DemoDirector() {
               <div className="flex items-center gap-3">
                 <span className="h-2 w-2 rounded-full bg-hot anim-pulse-dot" aria-hidden />
                 <span className="kicker text-[10px] text-ink-muted">
-                  The 26 · <span className="text-gold">Argentina vs Spain</span>
+                  The 26 · <span className="text-gold">USA vs England</span>
                 </span>
               </div>
               <button
