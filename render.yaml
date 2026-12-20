@@ -1,25 +1,29 @@
-# Render blueprint for The 26.
-# The backend is keyless-capable by default; set sync:false secrets in Render only
-# when enabling Lyzr, Enkrypt AI, Qdrant Cloud, or Deepgram.
+# Render blueprint for The 26. Paths are relative to the repository root.
+#
+# Provider switches match the blueprint previously on main (Lyzr, Enkrypt AI,
+# Qdrant Cloud, Deepgram); the matching secrets are sync:false and are set in
+# the Render dashboard, never committed. For a keyless deployment set
+# LLM_PROVIDER=mock, GUARDRAILS_PROVIDER=mock, QDRANT_MODE=local and
+# VOICE_PROVIDER=none (see deploy/DEPLOY.md).
 
 services:
   - type: web
     name: the26-backend
     runtime: docker
-    plan: free
+    plan: free                   # free instances sleep after ~15 min idle; ping /api/health before demoing
     dockerfilePath: ./backend/Dockerfile
     dockerContext: .
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
       - key: LLM_PROVIDER
-        value: mock
+        value: lyzr
       - key: GUARDRAILS_PROVIDER
-        value: mock
+        value: enkrypt
       - key: QDRANT_MODE
-        value: local
+        value: cloud
       - key: VOICE_PROVIDER
-        value: none
+        value: deepgram
       - key: DEEPGRAM_API_KEY
         sync: false
       - key: LYZR_API_KEY
@@ -36,7 +40,9 @@ services:
   - type: web
     name: the26-frontend
     runtime: static
-    buildCommand: cd frontend && npm ci --no-audit --no-fund && npm run build
+    # npm install (not ci), as before the repository was flattened: the lockfile
+    # may omit Linux-only optional packages when generated on Windows.
+    buildCommand: cd frontend && npm install --no-audit --no-fund && npm run build
     staticPublishPath: ./frontend/dist
     autoDeploy: true
     routes:

@@ -46,16 +46,20 @@ def _dotenv_value(value: str) -> str:
 
 
 def load_dotenv_defaults() -> None:
-    """Fill os.environ from .env for any unset keys (no dependency)."""
-    env_path = HERE.parent / ".env"
-    if not env_path.exists():
-        return
-    for line in env_path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if not line or line.startswith("#") or "=" not in line:
+    """Fill os.environ from .env for any unset keys (no dependency).
+
+    The root .env wins; a leftover the26/.env from before the repository was
+    flattened is read afterwards so existing local setups keep working.
+    """
+    for env_path in (HERE.parent / ".env", HERE.parent / "the26" / ".env"):
+        if not env_path.is_file():
             continue
-        k, _, v = line.partition("=")
-        os.environ.setdefault(k.strip(), _dotenv_value(v))
+        for line in env_path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, _, v = line.partition("=")
+            os.environ.setdefault(k.strip(), _dotenv_value(v))
 
 
 def point_id_for(player_id: str) -> str:

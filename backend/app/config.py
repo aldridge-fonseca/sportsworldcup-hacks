@@ -39,6 +39,10 @@ def _dotenv_value(value: str) -> str:
 
 
 _load_dotenv(ROOT_DIR / ".env")
+# Before the repository was flattened the .env lived in the26/. A leftover
+# the26/.env is still read, after the root .env, so existing local setups keep
+# working; values from the environment or the root .env take precedence.
+_load_dotenv(ROOT_DIR / "the26" / ".env")
 
 def _root_relative_path(value: str) -> Path:
     path = Path(value)

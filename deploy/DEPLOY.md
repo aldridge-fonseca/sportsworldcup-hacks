@@ -25,8 +25,10 @@ The backend container seeds embedded Qdrant storage on first boot when `QDRANT_M
 2. Review the two proposed services:
    - `the26-backend`: Docker web service built from `backend/Dockerfile` with repository-root build context.
    - `the26-frontend`: static site built from `frontend/` with `/api/*` rewritten to the backend service.
-3. Leave the `sync: false` values blank for a keyless deployment, or provide values for the external providers you want to enable.
+3. The blueprint keeps the provider switches it had before the repository was flattened (`LLM_PROVIDER=lyzr`, `GUARDRAILS_PROVIDER=enkrypt`, `QDRANT_MODE=cloud`, `VOICE_PROVIDER=deepgram`), so an existing deployment keeps its configuration. Provide the matching `sync: false` secrets in the Render dashboard. For a keyless deployment, change those four values to `mock`, `mock`, `local` and `none` instead; `QDRANT_MODE=cloud` needs `QDRANT_URL`.
 4. If the backend service is renamed, update the frontend rewrite destination in `render.yaml`.
+
+An existing Render deployment created from the old `the26/` layout picks up the new paths (`backend/Dockerfile`, repository-root Docker context, `frontend/`) from the root `render.yaml` on its next blueprint sync. A service configured by hand in the dashboard instead needs the same paths updated there.
 
 ## Raw Docker
 
