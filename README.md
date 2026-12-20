@@ -124,7 +124,3 @@ Built at the Sports World Cup Hackathon; continued as post-hackathon work. Known
 
 - Contributing: [`CONTRIBUTING.md`](CONTRIBUTING.md)
 - Security reports and secret-handling: [`SECURITY.md`](SECURITY.md)
-
-## License
-
-MIT — see [`LICENSE`](LICENSE).
