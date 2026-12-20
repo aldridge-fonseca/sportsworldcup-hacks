@@ -360,6 +360,19 @@ async def provider_claims(report: dict) -> dict:
     return telemetry.snapshot()
 
 
+# Original (hackathon-era) paths, kept as aliases of the /api/providers/* routes
+# above. Same handlers, same counters — older frontends, scripts and docs that
+# still call /api/sponsors/* keep working.
+app.add_api_route(
+    "/api/sponsors/stats", provider_stats, methods=["GET"],
+    name="sponsors_stats", deprecated=True,
+)
+app.add_api_route(
+    "/api/sponsors/claims", provider_claims, methods=["POST"],
+    name="sponsors_claims", deprecated=True,
+)
+
+
 def _find_replay_file(nation: str) -> Optional[Path]:
     """Fixture first (fixtures/replay_{nation}.jsonl), else last live recording."""
     fixture = config.FIXTURES_DIR / f"replay_{nation.lower()}.jsonl"

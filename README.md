@@ -69,6 +69,8 @@ Useful local checks:
 
 ```bash
 python -m compileall -q backend data fixtures scripts
+pip install -r backend/requirements-dev.txt
+(cd backend && python -m pytest -q tests)   # offline: API routes, legacy aliases, deploy paths
 (cd backend && python -m app.committee.selftest)
 python fixtures/validate.py
 python data/verify.py
@@ -77,6 +79,8 @@ docker compose config --quiet
 ```
 
 Browser and live-provider API end-to-end checks are documented in [`e2e/README.md`](e2e/README.md).
+
+Provider telemetry is served at `/api/providers/stats` and `/api/providers/claims`. The original `/api/sponsors/stats` and `/api/sponsors/claims` paths remain as aliases with the same counters, so older clients keep working.
 
 ## Data and results
 

@@ -82,11 +82,13 @@ Primary endpoints:
 - `GET /api/explorer/player/{player_id}`
 - `GET /api/explorer/similar/{player_id}`
 - `GET /api/explorer/facets`
-- `GET /api/providers/stats`
-- `POST /api/providers/claims`
+- `GET /api/providers/stats` (alias: `GET /api/sponsors/stats`)
+- `POST /api/providers/claims` (alias: `POST /api/sponsors/claims`)
 - `GET /api/replay/select?nation=...`
 
 All committee and scout streams use SSE. Explorer and metadata endpoints return JSON.
+
+The `/api/sponsors/*` paths are the original names of the telemetry endpoints. They remain as deprecated aliases that share the same handlers and counters as `/api/providers/*`; new clients should use `/api/providers/*`.
 
 ## §7 Replay fixtures
 
